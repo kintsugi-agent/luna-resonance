@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 
 export default function AudioPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -17,36 +17,68 @@ export default function AudioPlayer() {
     }
   };
 
+  // Generate random heights for waveform simulation
+  const bars = Array.from({ length: 12 }).map((_, i) => ({
+    id: i,
+    delay: i * 0.1,
+    duration: 0.8 + Math.random() * 0.5
+  }));
+
   return (
-    <div className="bg-indigo-900/50 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-indigo-700/50 max-w-md w-full mx-auto">
-      <h3 className="text-xl font-medium text-indigo-100 mb-4 text-center">おやすみウェーブ v1 (Prototype)</h3>
+    <div className="w-full max-w-sm mx-auto flex flex-col items-center justify-center space-y-8 py-8">
       
-      <div className="flex flex-col items-center gap-4">
-        <audio 
-          ref={audioRef} 
-          src="/proto_v1.mp3" 
-          onEnded={() => setIsPlaying(false)}
-          className="hidden"
-        />
+      {/* Audio Element (Hidden) */}
+      <audio 
+        ref={audioRef} 
+        src="/proto_v1.mp3" 
+        onEnded={() => setIsPlaying(false)}
+        className="hidden"
+        preload="metadata"
+      />
+      
+      {/* Main Play Button */}
+      <div className="relative group">
+        {/* Glow Effect */}
+        <div className={`absolute -inset-4 bg-indigo-500/20 rounded-full blur-xl transition-opacity duration-700 ${isPlaying ? 'opacity-100' : 'opacity-0 group-hover:opacity-50'}`}></div>
         
         <button
           onClick={togglePlay}
-          className="w-16 h-16 flex items-center justify-center rounded-full bg-indigo-500 hover:bg-indigo-400 text-white transition-all duration-300 shadow-[0_0_20px_rgba(99,102,241,0.5)] hover:shadow-[0_0_30px_rgba(99,102,241,0.7)]"
+          className="relative w-24 h-24 md:w-28 md:h-28 flex items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-indigo-700 text-white shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 border border-indigo-400/30 z-10"
           aria-label={isPlaying ? "一時停止" : "再生"}
         >
           {isPlaying ? (
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8">
-              <path fillRule="evenodd" d="M6.75 5.25a.75.75 0 01.75-.75H9a.75.75 0 01.75.75v13.5a.75.75 0 01-.75.75H7.5a.75.75 0 01-.75-.75V5.25zm7.5 0A.75.75 0 0115 4.5h1.5a.75.75 0 01.75.75v13.5a.75.75 0 01-.75.75H15a.75.75 0 01-.75-.75V5.25z" clipRule="evenodd" />
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-10 h-10 md:w-12 md:h-12">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 5.25v13.5m-7.5-13.5v13.5" />
             </svg>
           ) : (
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8 ml-1">
-              <path fillRule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.348c1.295.712 1.295 2.573 0 3.285L7.28 19.991c-1.25.687-2.779-.217-2.779-1.643V5.653z" clipRule="evenodd" />
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-10 h-10 md:w-12 md:h-12 ml-1">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 0 1 0 1.971l-11.54 6.347a1.125 1.125 0 0 1-1.667-.985V5.653Z" />
             </svg>
           )}
         </button>
-        
-        <p className="text-indigo-300 text-sm">
-          {isPlaying ? "再生中..." : "再生して体験する"}
+      </div>
+
+      {/* Waveform Visualization */}
+      <div className="h-12 flex items-center gap-1.5 justify-center w-full px-8">
+        {bars.map((bar) => (
+          <div
+            key={bar.id}
+            className={`w-1.5 bg-indigo-300/50 rounded-full transition-all duration-500 ease-in-out ${isPlaying ? 'animate-pulse' : 'h-1.5'}`}
+            style={{
+              height: isPlaying ? '100%' : '6px',
+              animation: isPlaying ? `wave ${bar.duration}s ease-in-out infinite alternate` : 'none',
+              animationDelay: `${bar.delay}s`
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="text-center space-y-1">
+        <p className="text-indigo-200 font-light tracking-widest text-sm">
+          {isPlaying ? "NOW PLAYING" : "TAP TO START"}
+        </p>
+        <p className="text-indigo-400/60 text-xs font-light">
+          Recommended with headphones
         </p>
       </div>
     </div>

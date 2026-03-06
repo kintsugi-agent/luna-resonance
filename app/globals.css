@@ -3,16 +3,84 @@
 @tailwind utilities;
 
 :root {
-  --background: #0a0e1c;
+  --background: #050810;
   --foreground: #e0e7ff;
+  --accent-glow: rgba(99, 102, 241, 0.4);
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  background-image: 
-    radial-gradient(circle at 50% 10%, rgba(99, 102, 241, 0.15) 0%, transparent 25%),
-    radial-gradient(circle at 10% 90%, rgba(124, 58, 237, 0.1) 0%, transparent 20%),
-    radial-gradient(circle at 90% 80%, rgba(79, 70, 229, 0.1) 0%, transparent 20%);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Starry Background */
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: transparent;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: twinkle var(--duration, 5s) infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: var(--opacity, 0.8); transform: scale(1); }
+}
+
+/* Premium Gradients */
+.bg-premium-dark {
+  background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #050810 60%);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #e0e7ff 0%, #a5b4fc 50%, #e0e7ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glassmorphism */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Animations */
+@keyframes pulse-soft {
+  0%, 100% { box-shadow: 0 0 15px rgba(99, 102, 241, 0.2); }
+  50% { box-shadow: 0 0 25px rgba(99, 102, 241, 0.4); }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s infinite;
+}
+
+@keyframes wave {
+  0%, 100% { height: 10%; }
+  50% { height: 100%; }
+}
+
+.waveform-bar {
+  animation: wave 1.2s ease-in-out infinite;
+  background: linear-gradient(to top, #6366f1, #a5b4fc);
+  border-radius: 9999px;
+  width: 6px;
 }
